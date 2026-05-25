@@ -1,0 +1,38 @@
+---
+const navItems = [
+  { href: '#topo', label: 'Início' },
+  { href: '#sobre', label: 'Sobre' },
+  { href: '#servicos', label: 'Serviços' },
+  { href: '#metodo', label: 'Como trabalhamos' },
+  { href: '#contato', label: 'Contato' },
+];
+---
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="/" class="logo" aria-label="Estúdio Vértice · Início">
+      <img src="/logo-completo-inline.svg" alt="Estúdio Vértice" />
+    </a>
+    <nav class="nav-desktop" aria-label="Navegação principal">
+      <ul>
+        {navItems.map((item) => (<li><a href={item.href}>{item.label}</a></li>))}
+      </ul>
+    </nav>
+    <a href="#contato" class="btn btn-brand btn-cta">Falar com o estúdio</a>
+    <button class="nav-toggle" aria-label="Abrir menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<style>
+  .site-header { position: sticky; top: 0; z-index: 100; background: rgba(248, 250, 252, 0.94); backdrop-filter: saturate(180%) blur(20px); border-bottom: 1px solid var(--slate-100); }
+  .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 32px; height: 96px; }
+  .logo img { height: 56px; width: auto; }
+  @media (max-width: 600px) { .header-inner { height: 76px; } .logo img { height: 44px; } }
+  .nav-desktop ul { display: flex; list-style: none; gap: 36px; }
+  .nav-desktop a { font-size: 13px; font-weight: 500; letter-spacing: 1px; text-transform: uppercase; color: var(--slate-700); padding: 8px 0; border-bottom: 2px solid transparent; transition: all var(--transition); }
+  .nav-desktop a:hover { color: var(--primary); border-bottom-color: var(--secondary); }
+  .btn-cta { font-size: 11px; padding: 12px 22px; }
+  .nav-toggle { display: none; background: transparent; border: 0; cursor: pointer; flex-direction: column; gap: 4px; }
+  .nav-toggle span { display: block; width: 24px; height: 2px; background: var(--primary); }
+  @media (max-width: 900px) { .nav-desktop, .btn-cta { display: none; } .nav-toggle { display: flex; } }
+</style>

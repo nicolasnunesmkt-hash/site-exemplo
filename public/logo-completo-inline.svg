@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Estúdio Vértice · Logo INLINE (header compacto) -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 100" width="760" height="100">
+
+  <!-- Icone scale 1.0 = 64x64 · y=18 · centro vertical em 50 -->
+  <g transform="translate(20,18)">
+    <rect width="64" height="64" rx="14" fill="#0B1120"/>
+    <defs>
+      <linearGradient id="ev-i" x1="0" y1="0" x2="64" y2="64">
+        <stop offset="0%" stop-color="#60A5FA"/>
+        <stop offset="100%" stop-color="#1E3A8A"/>
+      </linearGradient>
+    </defs>
+    <polygon points="32,12 52,52 12,52" fill="none" stroke="url(#ev-i)" stroke-width="3.5" stroke-linejoin="round"/>
+    <circle cx="32" cy="38" r="4" fill="#F59E0B"/>
+  </g>
+
+  <!-- Wordmark inline · baseline em y=64 -->
+  <text x="105" y="64"
+        font-family="Space Grotesk, Inter, sans-serif"
+        font-weight="700" font-size="34" letter-spacing="-0.5"
+        fill="#0B1120">Estúdio Vértice</text>
+
+  <!-- Pipe separator âmbar -->
+  <line x1="445" y1="32" x2="445" y2="68" stroke="#F59E0B" stroke-width="1.5"/>
+
+  <text x="460" y="58"
+        font-family="Inter, Helvetica, sans-serif"
+        font-weight="500" font-size="15" letter-spacing="3"
+        fill="#64748B">FOTOGRAFIA</text>
+</svg>

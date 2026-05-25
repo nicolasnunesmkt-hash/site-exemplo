@@ -1,0 +1,36 @@
+---
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <img src="/logo-icone-transparent.svg" alt="Estúdio Vértice" class="footer-icon" />
+      <div>
+        <div class="footer-name">Estúdio Vértice</div>
+        <p class="footer-tagline">Fotografia autoral para marcas e pessoas · retrato, casamento, produto e eventos.</p>
+      </div>
+    </div>
+    <div class="footer-meta">
+      <a href="https://estudiovertice.com.br" class="footer-link" target="_blank" rel="noopener">estudiovertice.com.br</a>
+      <a href="mailto:contato@estudiovertice.com.br" class="footer-link">contato@estudiovertice.com.br</a>
+      <p class="footer-copy">© {year} Estúdio Vértice · Todos os direitos reservados</p>
+      <p class="footer-norm">Fotografia · Retrato · Marcas</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer { background: var(--primary); color: var(--slate-50); padding: 72px 0 36px; }
+  .footer-inner { display: grid; grid-template-columns: 1.4fr 1fr; gap: 48px; align-items: start; }
+  .footer-brand { display: flex; gap: 20px; align-items: flex-start; }
+  .footer-icon { width: 64px; height: 64px; flex-shrink: 0; }
+  .footer-name { font-family: var(--display); font-size: 28px; font-weight: 700; color: var(--slate-50); }
+  .footer-tagline { font-size: 14px; color: rgba(248,250,252,0.65); margin-top: 8px; line-height: 1.5; max-width: 380px; }
+  .footer-meta { display: flex; flex-direction: column; gap: 8px; font-size: 13px; }
+  .footer-link { color: var(--slate-50); border-bottom: 1px solid rgba(248,250,252,0.2); padding-bottom: 4px; width: fit-content; }
+  .footer-link:hover { color: var(--secondary); border-bottom-color: var(--secondary); }
+  .footer-copy { color: rgba(248,250,252,0.5); margin-top: 24px; font-size: 12px; }
+  .footer-norm { color: rgba(245,158,11,0.7); font-family: var(--mono); font-size: 10px; letter-spacing: 1px; }
+  @media (max-width: 768px) { .footer-inner { grid-template-columns: 1fr; gap: 32px; } }
+</style>

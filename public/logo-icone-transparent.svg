@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Estúdio Vértice · ICONE TRANSPARENT (sem rect bg) -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="400" height="400">
+  <defs>
+    <linearGradient id="ev-grad-t" x1="0" y1="0" x2="64" y2="64">
+      <stop offset="0%" stop-color="#60A5FA"/>
+      <stop offset="100%" stop-color="#1E3A8A"/>
+    </linearGradient>
+  </defs>
+  <polygon points="32,12 52,52 12,52" fill="none" stroke="url(#ev-grad-t)" stroke-width="3.5" stroke-linejoin="round"/>
+  <circle cx="32" cy="38" r="4" fill="#F59E0B"/>
+</svg>
