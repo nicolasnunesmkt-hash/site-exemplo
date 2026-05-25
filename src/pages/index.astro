@@ -1,179 +1,414 @@
 ---
+export const prerender = true;
+
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+import { contacts, whatsappUrl, emailUrl, heroImages, aboutPhotos } from '../lib/contacts';
+
+const posts = (await getCollection('blog', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+  .slice(0, 3);
+
+const waUrl = whatsappUrl();
+const mailUrl = emailUrl();
+const hero = heroImages();
+const about = aboutPhotos();
 
 const servicos = [
   { titulo: 'Ensaio Retrato', descricao: 'Sessão individual em estúdio ou locação · direção de pose e luz · imagens para perfil profissional, autoridade e redes sociais.' },
-  { titulo: 'Fotografia de Casamento', descricao: 'Cobertura completa do dia · do making of à festa · narrativa visual fiel ao casal · entrega de galeria tratada em alta resolução.' },
-  { titulo: 'Fotografia de Produto', descricao: 'Still e ambientado para e-commerce e catálogo · fundo neutro ou cenário · padrão visual consistente para a loja inteira.' },
-  { titulo: 'Fotografia Corporativa', descricao: 'Retrato de equipe, ambiente e bastidores da empresa · imagem institucional alinhada à identidade da marca.' },
-  { titulo: 'Cobertura de Eventos', descricao: 'Congressos, lançamentos e confraternizações · registro ágil · seleção entregue no dia seguinte para uso imediato.' },
-  { titulo: 'Ensaio de Família', descricao: 'Sessão leve em estúdio ou ao ar livre · condução natural com crianças · memórias impressas e arquivo digital tratado.' },
+  { titulo: 'Fotografia de Casamento', descricao: 'Cobertura do dia inteiro · do making of à festa · narrativa visual fiel ao casal · galeria tratada em alta resolução.' },
+  { titulo: 'Fotografia de Produto', descricao: 'Still e ambientado para e-commerce e catálogo · padrão visual consistente para a loja inteira · fundo neutro ou cenário.' },
+  { titulo: 'Fotografia Corporativa', descricao: 'Retrato de equipe, ambiente e bastidores · imagem institucional alinhada à identidade da marca.' },
+  { titulo: 'Cobertura de Eventos', descricao: 'Congressos, lançamentos e confraternizações · registro ágil · seleção entregue no dia seguinte.' },
+  { titulo: 'Ensaio de Família', descricao: 'Sessão leve em estúdio ou ao ar livre · condução natural com crianças · memórias impressas e arquivo digital.' },
 ];
 
-const diferenciais = [
-  { numero: '01', titulo: 'Direção de cena', texto: 'Ninguém fica sem saber o que fazer na frente da câmera. Conduzo pose, expressão e ritmo para a imagem sair natural, não posada.' },
-  { numero: '02', titulo: 'Luz como assinatura', texto: 'Luz natural e estúdio combinadas com critério. Cada ensaio tem tratamento de cor próprio, fiel à pele e ao ambiente real.' },
-  { numero: '03', titulo: 'Entrega no prazo', texto: 'Galeria online tratada dentro do prazo combinado. Sem sumiço, sem "semana que vem". Arquivo organizado e pronto para uso.' },
+const razoes = [
+  { num: '01', titulo: 'Direção de cena', texto: 'Ninguém fica perdido na frente da câmera. Conduzo pose, expressão e ritmo para a imagem sair natural — não posada, não engessada.' },
+  { num: '02', titulo: 'Luz como assinatura', texto: 'Luz natural e estúdio combinadas com critério. Cada ensaio tem tratamento de cor próprio, fiel à pele e ao ambiente real.' },
+  { num: '03', titulo: 'Entrega no prazo', texto: 'Galeria online tratada dentro do prazo combinado. Sem sumiço, sem "semana que vem" — arquivo organizado e pronto para uso.' },
 ];
+
+function cssUrl(s: string) {
+  return s.replace(/[\\'"]/g, '\\$&');
+}
 ---
 
 <BaseLayout
-  title="Estúdio Vértice · Fotografia autoral para marcas e pessoas"
+  title="Estúdio Vértice — Fotografia que enxerga o que importa"
   description="Estúdio de fotografia: retrato, casamento, produto, corporativo e eventos. Direção de cena, tratamento de cor próprio e entrega no prazo."
 >
-
-<section id="topo" class="hero">
-  <div class="container hero-inner">
-    <span class="eyebrow">FOTOGRAFIA · RETRATO · MARCAS</span>
-    <h1>Fotografia que<br/>enxerga o que<br/>importa.</h1>
-    <p class="hero-lead">Retrato, casamento, produto e eventos · direção de cena, luz com assinatura e tratamento fiel à cena real. Imagem que comunica, não enche o álbum.</p>
-    <div class="hero-actions">
-      <a href="#servicos" class="btn btn-brand">Serviços</a>
-      <a href="#contato" class="btn btn-outline">Falar com o estúdio</a>
+  <!-- HERO -->
+  <section
+    class={`hero ${hero ? 'hero-with-photo' : ''}`}
+    id="topo"
+    style={hero
+      ? `--hero-image: url('${cssUrl(hero.desktop)}'); --hero-image-mobile: url('${cssUrl(hero.mobile)}');`
+      : ''}
+  >
+    <div class="hero-overlay" aria-hidden="true"></div>
+    <div class="container hero-inner">
+      <div class="hero-text">
+        <span class="eyebrow">Fotografia · Retrato · Marcas</span>
+        <h1>Fotografia que<br/>enxerga o que importa.</h1>
+        <p class="lead">
+          Retrato, casamento, produto e eventos — direção de cena, luz com assinatura e tratamento fiel à cena real. Imagem que comunica, não enche o álbum.
+        </p>
+        <div class="hero-cta">
+          <a href={waUrl ?? mailUrl ?? '#contato'} class="btn btn-brand" {...(waUrl ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>Marcar ensaio</a>
+          <a href="#servicos" class="btn btn-secondary">Ver serviços</a>
+        </div>
+      </div>
+      {!hero && (
+        <div class="hero-visual" aria-hidden="true">
+          <img src="/logo-icone-transparent.svg" alt="" class="hero-mark" />
+        </div>
+      )}
     </div>
-    <div class="hero-meta">
-      <div><strong>10+</strong><span>anos atrás das lentes</span></div>
-      <div><strong>800+</strong><span>ensaios entregues</span></div>
-      <div><strong>100%</strong><span>galerias no prazo</span></div>
-    </div>
-  </div>
-</section>
+  </section>
 
-<section id="sobre" class="section">
-  <div class="container two-col">
-    <div>
-      <span class="eyebrow">SOBRE</span>
-      <h2>Um estúdio que fotografa pessoas, não poses.</h2>
-      <div class="divider"></div>
-    </div>
-    <div>
-      <p class="lead">Boa fotografia não é equipamento caro nem filtro da moda. É olhar, direção e luz no lugar certo · no instante certo.</p>
-      <p>Trabalhamos com quem precisa de imagem que represente de verdade · marcas que querem catálogo consistente, casais que querem reviver o dia, profissionais que querem autoridade no retrato.</p>
-      <p style="margin-top:18px">Cada serviço resolve uma necessidade diferente · do retrato individual à cobertura de evento completo. Cada ensaio é conduzido com direção de cena e tratamento de cor próprio. <strong>Você se reconhece na imagem final.</strong></p>
-    </div>
-  </div>
-</section>
+  <!-- SOBRE -->
+  <section id="sobre" class="section">
+    <div class="container">
+      <div class={`who-block ${about ? 'who-block-with-photo' : ''}`}>
+        <div class="who-text">
+          <span class="eyebrow">O estúdio</span>
+          <h2>Estúdio Vértice</h2>
+          <div class="divider"></div>
+          <p>
+            O <strong>Estúdio Vértice</strong> nasceu de uma ideia simples: boa fotografia não é equipamento caro nem filtro da moda — é olhar, direção e luz no lugar certo, no instante certo.
+          </p>
+          <p>
+            Trabalhamos com quem precisa de imagem que represente de verdade: marcas que querem catálogo consistente, casais que querem reviver o dia, profissionais que querem autoridade no retrato. Cada ensaio é conduzido do briefing à entrega final.
+          </p>
+          <p class="lead-quote">
+            "Você se reconhece na imagem final."
+          </p>
+        </div>
+        {about && (
+          <picture class="about-photo-wrap">
+            <source srcset={about.mobile} media="(max-width: 768px)" />
+            <img src={about.desktop} alt="Estúdio Vértice" class="about-photo" />
+          </picture>
+        )}
+      </div>
 
-<section id="servicos" class="section tinted">
-  <div class="container">
-    <span class="eyebrow">SERVIÇOS</span>
-    <h2>Do retrato individual à cobertura completa.</h2>
-    <div class="divider"></div>
-    <p class="lead">Seis formas de trabalhar com o estúdio · cada uma pensada para um objetivo diferente · escolha o ponto de partida certo para o seu momento.</p>
-    <div class="servicos-grid">
-      {servicos.map((s) => (
-        <article class="servico-card">
-          <h3>{s.titulo}</h3>
-          <p>{s.descricao}</p>
-        </article>
-      ))}
+      <div class="mvv-row">
+        <div class="mvv-card">
+          <span class="eyebrow">Abordagem</span>
+          <p>Direção de cena do começo ao fim — pose, expressão e ritmo conduzidos para a imagem sair natural, fiel a quem está na frente da câmera.</p>
+        </div>
+        <div class="mvv-card">
+          <span class="eyebrow">Entrega</span>
+          <p>Galeria online tratada, em alta resolução, dentro do prazo combinado. Arquivo organizado e pronto para impressão, web e redes.</p>
+        </div>
+        <div class="mvv-card">
+          <span class="eyebrow">Valores</span>
+          <p>Olhar autoral · luz com critério · respeito ao tempo do cliente · imagem que comunica antes de enfeitar.</p>
+        </div>
+      </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<section id="metodo" class="section dark">
-  <div class="container">
-    <span class="eyebrow">COMO TRABALHAMOS</span>
-    <h2>O que define cada ensaio.</h2>
-    <div class="divider"></div>
-    <p class="lead">Três compromissos inegociáveis em todo trabalho · do retrato rápido à cobertura de um dia inteiro.</p>
-    <div class="diferenciais-grid">
-      {diferenciais.map((d) => (
-        <article class="diferencial">
-          <span class="diferencial-num">{d.numero}</span>
-          <h3>{d.titulo}</h3>
-          <p>{d.texto}</p>
-        </article>
-      ))}
-    </div>
-  </div>
-</section>
-
-<section class="section quote-section">
-  <div class="container">
-    <blockquote class="quote">
-      <p>"Uma boa foto não é a que tem o cenário mais bonito. É a que faz a pessoa parar, olhar e se reconhecer. O resto é técnica a serviço desse instante."</p>
-      <cite>Estúdio Vértice · Fotografia</cite>
-    </blockquote>
-  </div>
-</section>
-
-<section id="contato" class="section">
-  <div class="container">
-    <div class="contato-grid">
-      <div>
-        <span class="eyebrow">VAMOS CONVERSAR</span>
-        <h2>Pronto para marcar seu ensaio?</h2>
+  <!-- SERVIÇOS -->
+  <section id="servicos" class="section tinted">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">O que fazemos</span>
+        <h2>Serviços</h2>
         <div class="divider"></div>
-        <p class="lead">Conte qual é a ocasião e o objetivo · montamos juntos o formato ideal · do retrato individual à cobertura de evento completo.</p>
+        <p class="lead">Seis formas de trabalhar com o estúdio — cada uma pensada para um objetivo diferente. Escolha o ponto de partida certo para o seu momento.</p>
       </div>
-      <div class="contato-actions">
-        <a href="https://estudiovertice.com.br" class="contato-link" target="_blank">
-          <span class="contato-label">SITE OFICIAL</span>
-          <span class="contato-value">estudiovertice.com.br</span>
-        </a>
-        <a href="mailto:contato@estudiovertice.com.br" class="contato-link">
-          <span class="contato-label">E-MAIL</span>
-          <span class="contato-value">contato@estudiovertice.com.br</span>
-        </a>
+
+      <div class="grid grid-3">
+        {servicos.map((s) => (
+          <div class="card service-card">
+            <h3>{s.titulo}</h3>
+            <p>{s.descricao}</p>
+          </div>
+        ))}
       </div>
     </div>
-  </div>
-</section>
+  </section>
+
+  <!-- DIFERENCIAL -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Como trabalhamos</span>
+        <h2>O que define cada ensaio.</h2>
+        <div class="divider"></div>
+        <p class="lead">Três compromissos inegociáveis em todo trabalho — do retrato rápido à cobertura de um dia inteiro.</p>
+      </div>
+
+      <div class="grid grid-3 reasons-grid">
+        {razoes.map((r) => (
+          <div class="reason">
+            <div class="reason-num">{r.num}</div>
+            <h3>{r.titulo}</h3>
+            <p>{r.texto}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- BLOG PREVIEW -->
+  {posts.length > 0 && (
+    <section class="section tinted">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Bastidores e dicas</span>
+          <h2>Do blog</h2>
+          <div class="divider"></div>
+          <p class="lead">Bastidores dos ensaios, dicas para se preparar para a câmera e as histórias por trás das imagens.</p>
+        </div>
+
+        <div class="grid grid-3">
+          {posts.map((post) => (
+            <a href={`/blog/${post.id}`} class="card">
+              <span class="post-date">{post.data.pubDate.toLocaleDateString('pt-BR', { day: '2-digit', month: 'long', year: 'numeric' })}</span>
+              <h3>{post.data.title}</h3>
+              <p>{post.data.description}</p>
+              <span class="card-link">Ler →</span>
+            </a>
+          ))}
+        </div>
+
+        <div class="text-center" style="margin-top: 48px;">
+          <a href="/blog" class="btn btn-secondary">Ver todos os posts</a>
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- CONTATO -->
+  <section id="contato" class="section">
+    <div class="container">
+      <div class="section-head section-head-center">
+        <span class="eyebrow">Vamos conversar</span>
+        <h2>Conte a ocasião. Eu fotografo.</h2>
+        <div class="divider"></div>
+        <p class="lead">
+          Descreva a ocasião, o objetivo e a data. Montamos juntos o formato ideal — do retrato individual à cobertura de evento completo — com escopo, prazo e investimento claros.
+        </p>
+      </div>
+
+      {(waUrl || mailUrl) && (
+        <div class="contact-cta-wrap">
+          {waUrl ? (
+            <a href={waUrl} class="btn btn-cta-large" target="_blank" rel="noopener noreferrer">Marcar ensaio</a>
+          ) : (
+            <a href={mailUrl!} class="btn btn-cta-large">Marcar ensaio</a>
+          )}
+          <p class="contact-cta-sub">Atendimento direto com o estúdio</p>
+        </div>
+      )}
+    </div>
+  </section>
+</BaseLayout>
 
 <style>
-  .hero { padding: clamp(60px, 10vw, 120px) 0 clamp(60px, 8vw, 100px); background: var(--bg); }
-  .hero-inner { max-width: 920px; }
-  .hero h1 { font-family: var(--display); font-weight: 700; color: var(--primary); margin-bottom: 32px; line-height: 1.02; }
-  .hero-lead { font-size: clamp(17px, 2vw, 22px); line-height: 1.55; color: var(--slate-700); margin-bottom: 40px; max-width: 720px; }
-  .hero-actions { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 64px; }
-  .hero-meta { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; padding-top: 40px; border-top: 1px solid var(--slate-100); max-width: 720px; }
-  .hero-meta strong { display: block; font-family: var(--display); font-size: clamp(24px, 3vw, 32px); font-weight: 700; color: var(--secondary); line-height: 1; }
-  .hero-meta span { display: block; font-size: 12px; color: var(--slate-500); margin-top: 6px; letter-spacing: 0.5px; }
-
-  .two-col { display: grid; grid-template-columns: 1fr 1.4fr; gap: 80px; align-items: start; }
-
-  .servicos-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 48px; }
-  .servico-card { background: var(--paper); padding: 36px 28px; border-radius: var(--radius-lg); border-top: 3px solid var(--secondary); box-shadow: 0 4px 24px rgba(11,17,32,0.06); transition: transform var(--transition); }
-  .servico-card:hover { transform: translateY(-4px); }
-  .servico-card h3 { color: var(--primary); }
-
-  .diferenciais-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px; margin-top: 48px; }
-  .diferencial { padding-top: 24px; border-top: 2px solid var(--secondary); }
-  .diferencial-num { font-family: var(--mono); font-size: 11px; color: var(--secondary); letter-spacing: 2px; display: block; margin-bottom: 12px; }
-  .diferencial h3 { color: var(--slate-50); }
-
-  .quote-section { background: var(--slate-50); padding: clamp(60px, 8vw, 100px) 0; }
-  .quote { max-width: 920px; margin: 0 auto; text-align: center; padding: 0 24px; }
-  .quote p { font-family: var(--display); font-size: clamp(22px, 3.4vw, 38px); line-height: 1.4; color: var(--primary); margin-bottom: 24px; font-weight: 500; }
-  .quote cite { font-family: var(--mono); font-style: normal; font-size: 12px; letter-spacing: 3px; text-transform: uppercase; color: var(--secondary); font-weight: 600; }
-
-  .contato-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 64px; align-items: center; }
-  .contato-actions { display: flex; flex-direction: column; gap: 20px; }
-  .contato-link { display: block; padding: 24px 28px; background: var(--paper); border-radius: var(--radius-lg); border: 1px solid var(--slate-100); transition: all var(--transition); }
-  .contato-link:hover { border-color: var(--secondary); transform: translateX(4px); }
-  .contato-label { display: block; font-family: var(--mono); font-size: 11px; letter-spacing: 2px; color: var(--secondary); text-transform: uppercase; margin-bottom: 6px; }
-  .contato-value { display: block; font-family: var(--display); font-size: clamp(16px, 2vw, 22px); font-weight: 700; color: var(--primary); }
-
-  /* RESPONSIVE TABLET */
-  @media (max-width: 980px) {
-    .servicos-grid { grid-template-columns: repeat(2, 1fr); }
-    .diferenciais-grid { grid-template-columns: 1fr; gap: 24px; }
+  .hero {
+    --hero-image: linear-gradient(160deg, #1a1a1a 0%, var(--dark) 100%);
+    --hero-image-mobile: var(--hero-image);
+    background-color: var(--dark);
+    background-image: var(--hero-image);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    color: #fff;
+    padding: 120px 0 100px;
+    overflow: hidden;
+    position: relative;
+    min-height: 600px;
+    display: flex;
+    align-items: center;
   }
 
-  /* RESPONSIVE MOBILE */
   @media (max-width: 768px) {
-    .two-col { grid-template-columns: 1fr; gap: 24px; }
-    .hero h1 { line-height: 1.05; margin-bottom: 24px; }
-    .hero h1 br { display: none; }
-    .hero-actions { flex-direction: column; gap: 12px; }
-    .hero-actions .btn { width: 100%; text-align: center; justify-content: center; }
-    .hero-meta { grid-template-columns: 1fr; gap: 16px; padding-top: 28px; }
-    .servicos-grid { grid-template-columns: 1fr; gap: 16px; }
-    .servico-card { padding: 28px 22px; }
-    .contato-grid { grid-template-columns: 1fr; gap: 32px; }
-    .contato-link { padding: 20px 22px; }
+    .hero { background-image: var(--hero-image-mobile); }
+    .hero-overlay {
+      background:
+        linear-gradient(
+          180deg,
+          rgba(8, 8, 8, 0.45) 0%,
+          rgba(8, 8, 8, 0.65) 35%,
+          rgba(8, 8, 8, 0.82) 100%
+        ),
+        radial-gradient(circle at 80% 15%, rgba(var(--brand-glow-rgb), 0.20), transparent 60%);
+    }
   }
-</style>
 
-</BaseLayout>
+  .hero-overlay {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(
+        to right,
+        rgba(8, 8, 8, 0.92) 0%,
+        rgba(8, 8, 8, 0.80) 22%,
+        rgba(8, 8, 8, 0.55) 45%,
+        rgba(8, 8, 8, 0.20) 65%,
+        rgba(8, 8, 8, 0) 100%
+      ),
+      linear-gradient(180deg, rgba(0, 0, 0, 0.15) 0%, rgba(0, 0, 0, 0.30) 100%),
+      radial-gradient(circle at 90% 18%, rgba(var(--brand-glow-rgb), 0.18), transparent 55%);
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .hero:not(.hero-with-photo) .hero-overlay {
+    background:
+      linear-gradient(135deg, rgba(20, 20, 20, 0.5) 0%, rgba(8, 8, 8, 0.9) 100%),
+      radial-gradient(circle at 80% 20%, rgba(var(--brand-glow-rgb), 0.22), transparent 55%);
+  }
+
+  .hero-text h1 { text-shadow: 0 2px 32px rgba(0, 0, 0, 0.6); }
+  .hero-text .lead { text-shadow: 0 2px 16px rgba(0, 0, 0, 0.5); }
+
+  .hero-inner {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 64px;
+    align-items: center;
+    position: relative;
+    z-index: 2;
+    width: 100%;
+  }
+
+  .hero-with-photo .hero-inner { grid-template-columns: minmax(0, 720px); }
+
+  .hero h1 { color: #fff; margin-bottom: 24px; }
+  .hero .lead { color: rgba(255,255,255,0.85); margin-bottom: 40px; }
+  .hero .eyebrow { color: var(--secondary-on-dark); }
+
+  .hero-cta { display: flex; gap: 16px; flex-wrap: wrap; }
+
+  .hero .btn-secondary { border-color: rgba(255,255,255,0.4); color: #fff; }
+  .hero .btn-secondary:hover { background: #fff; color: var(--primary); border-color: #fff; }
+
+  .hero-visual { display: flex; justify-content: center; align-items: center; opacity: 0.96; }
+  .hero-visual .hero-mark { max-width: 320px; width: 100%; filter: drop-shadow(0 24px 64px rgba(0,0,0,0.4)); }
+
+  @media (max-width: 900px) {
+    .hero { padding: 96px 0 80px; min-height: 480px; }
+    .hero-inner { grid-template-columns: 1fr; }
+    .hero-visual { order: -1; }
+    .hero-visual .hero-mark { max-width: 180px; }
+  }
+
+  .section-head { margin-bottom: 64px; max-width: 720px; }
+  .section.tinted .section-head .lead { color: var(--gray-700); }
+  .service-card h3 { color: var(--primary); }
+
+  .card-link {
+    display: inline-block;
+    margin-top: 16px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: var(--primary);
+    border-bottom: 1px solid var(--primary-soft);
+    padding-bottom: 2px;
+  }
+  .card-link:hover { color: var(--secondary); border-bottom-color: var(--secondary); }
+
+  .reasons-grid { gap: 48px; }
+
+  .reason-num {
+    font-family: var(--display);
+    font-size: 60px;
+    font-weight: 700;
+    color: var(--secondary);
+    line-height: 1;
+    margin-bottom: 12px;
+    letter-spacing: -0.02em;
+  }
+  .reason h3 { color: var(--primary); }
+
+  .who-block {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 48px;
+    align-items: start;
+    margin-bottom: 80px;
+  }
+  .who-block-with-photo { grid-template-columns: 1.2fr 1fr; gap: 80px; }
+
+  .who-text p { margin-bottom: 16px; color: var(--gray-700); font-size: 17px; }
+
+  .about-photo-wrap {
+    aspect-ratio: 4 / 5;
+    border-radius: 10px;
+    overflow: hidden;
+    background: var(--gray-100);
+    box-shadow: 0 16px 40px rgba(14, 14, 14, 0.12);
+    display: block;
+  }
+  .about-photo { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+  .mvv-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+
+  .lead-quote {
+    font-family: var(--display);
+    font-style: italic;
+    font-size: 24px;
+    line-height: 1.4;
+    color: var(--primary);
+    border-left: 2px solid var(--secondary);
+    padding-left: 20px;
+    margin-top: 24px;
+  }
+
+  .mvv-card {
+    background: var(--paper);
+    border: 1px solid var(--gray-300);
+    border-top: 2px solid var(--secondary);
+    padding: 28px;
+    border-radius: var(--radius-lg);
+    box-shadow: 0 4px 16px rgba(14, 14, 14, 0.04);
+  }
+  .mvv-card p { color: var(--gray-900); font-size: 15px; margin: 0; line-height: 1.6; }
+
+  @media (max-width: 900px) {
+    .who-block, .who-block-with-photo { grid-template-columns: 1fr; gap: 40px; }
+    .about-photo-wrap { max-width: 360px; aspect-ratio: 3 / 4; }
+    .mvv-row { grid-template-columns: 1fr; gap: 16px; }
+  }
+
+  .post-date {
+    display: block;
+    font-family: var(--body);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--gray-500);
+    margin-bottom: 12px;
+  }
+
+  .section-head-center { margin-left: auto; margin-right: auto; text-align: center; }
+  .section-head-center .divider { margin-left: auto; margin-right: auto; }
+
+  .contact-cta-wrap { text-align: center; margin-bottom: 48px; }
+
+  .btn-cta-large {
+    font-size: 17px;
+    padding: 20px 40px;
+    background: var(--primary);
+    color: #fff;
+    border: 1.5px solid var(--primary);
+    box-shadow: 0 12px 32px rgba(14, 14, 14, 0.25);
+    transition: all var(--transition);
+  }
+  .btn-cta-large:hover {
+    background: var(--primary-strong);
+    border-color: var(--primary-strong);
+    transform: translateY(-2px);
+    box-shadow: 0 20px 44px rgba(14, 14, 14, 0.35);
+  }
+
+  .contact-cta-sub { margin-top: 16px; font-size: 14px; color: var(--gray-500); }
+</style>

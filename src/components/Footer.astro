@@ -1,36 +1,118 @@
 ---
+import { contacts, whatsappUrl, instagramUrl, emailUrl } from '../lib/contacts';
+
 const year = new Date().getFullYear();
+const waUrl = whatsappUrl();
+const igUrl = instagramUrl();
+const mailUrl = emailUrl();
 ---
 
 <footer class="site-footer">
-  <div class="container footer-inner">
-    <div class="footer-brand">
-      <img src="/logo-icone-transparent.svg" alt="Estúdio Vértice" class="footer-icon" />
-      <div>
-        <div class="footer-name">Estúdio Vértice</div>
-        <p class="footer-tagline">Fotografia autoral para marcas e pessoas · retrato, casamento, produto e eventos.</p>
+  <div class="container">
+    <div class="footer-row">
+      <a href="/" class="footer-logo" aria-label="Estúdio Vértice — Início">
+        <img src="/logo-completo-cream.svg" alt="Estúdio Vértice" />
+      </a>
+
+      <nav class="footer-nav" aria-label="Navegação do rodapé">
+        <a href="/#sobre">Sobre</a>
+        <a href="/#servicos">Serviços</a>
+        <a href="/blog">Blog</a>
+        <a href="/#contato">Contato</a>
+      </nav>
+
+      <div class="footer-channels">
+        {waUrl && (
+          <a href={waUrl} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
+            WhatsApp{contacts.whatsapp_display ? ` · ${contacts.whatsapp_display}` : ''}
+          </a>
+        )}
+        {mailUrl && <a href={mailUrl} aria-label="E-mail">{contacts.email}</a>}
+        {igUrl && contacts.instagram_handle && (
+          <a href={igUrl} target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+            @{contacts.instagram_handle}
+          </a>
+        )}
+        {contacts.linkedin_url && (
+          <a href={contacts.linkedin_url} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+            LinkedIn
+          </a>
+        )}
       </div>
     </div>
-    <div class="footer-meta">
-      <a href="https://estudiovertice.com.br" class="footer-link" target="_blank" rel="noopener">estudiovertice.com.br</a>
-      <a href="mailto:contato@estudiovertice.com.br" class="footer-link">contato@estudiovertice.com.br</a>
-      <p class="footer-copy">© {year} Estúdio Vértice · Todos os direitos reservados</p>
-      <p class="footer-norm">Fotografia · Retrato · Marcas</p>
+
+    <div class="footer-bottom">
+      © {year} Estúdio Vértice · Todos os direitos reservados.
     </div>
   </div>
 </footer>
 
 <style>
-  .site-footer { background: var(--primary); color: var(--slate-50); padding: 72px 0 36px; }
-  .footer-inner { display: grid; grid-template-columns: 1.4fr 1fr; gap: 48px; align-items: start; }
-  .footer-brand { display: flex; gap: 20px; align-items: flex-start; }
-  .footer-icon { width: 64px; height: 64px; flex-shrink: 0; }
-  .footer-name { font-family: var(--display); font-size: 28px; font-weight: 700; color: var(--slate-50); }
-  .footer-tagline { font-size: 14px; color: rgba(248,250,252,0.65); margin-top: 8px; line-height: 1.5; max-width: 380px; }
-  .footer-meta { display: flex; flex-direction: column; gap: 8px; font-size: 13px; }
-  .footer-link { color: var(--slate-50); border-bottom: 1px solid rgba(248,250,252,0.2); padding-bottom: 4px; width: fit-content; }
-  .footer-link:hover { color: var(--secondary); border-bottom-color: var(--secondary); }
-  .footer-copy { color: rgba(248,250,252,0.5); margin-top: 24px; font-size: 12px; }
-  .footer-norm { color: rgba(245,158,11,0.7); font-family: var(--mono); font-size: 10px; letter-spacing: 1px; }
-  @media (max-width: 768px) { .footer-inner { grid-template-columns: 1fr; gap: 32px; } }
+  .site-footer {
+    background: var(--dark);
+    color: rgba(255, 255, 255, 0.75);
+    padding: 32px 0 20px;
+  }
+
+  .footer-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 32px;
+    flex-wrap: wrap;
+    padding-bottom: 20px;
+  }
+
+  .footer-logo img {
+    height: 40px;
+    width: auto;
+    display: block;
+    opacity: 0.92;
+  }
+
+  .footer-nav {
+    display: flex;
+    gap: 28px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .footer-channels {
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+
+  .site-footer a {
+    color: rgba(255, 255, 255, 0.78);
+    font-size: 13.5px;
+    transition: color var(--transition);
+    white-space: nowrap;
+  }
+
+  .site-footer a:hover { color: #fff; }
+
+  .footer-bottom {
+    padding-top: 16px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    text-align: center;
+    font-size: 12.5px;
+    color: rgba(255, 255, 255, 0.5);
+  }
+
+  @media (max-width: 760px) {
+    .site-footer { padding: 28px 0 18px; }
+    .footer-row {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 20px;
+    }
+    .footer-logo img { height: 34px; }
+    .footer-nav,
+    .footer-channels {
+      justify-content: flex-start;
+      gap: 18px;
+    }
+  }
 </style>
